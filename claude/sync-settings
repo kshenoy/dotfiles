@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Combine the global claude settings.json with a machine-specific one, writing the result to ~/.claude/settings.json.
+# permissions.allow is concatenated and deduped rather than overwritten, since jq's object merge (*) replaces
+# arrays instead of joining them.
+set -euo pipefail
+
+if [ $# -ne 1 ]; then
+  echo "Usage: $(basename "$0") <machine-name>" >&2
+  exit 1
+fi
+
+machine="$1"
+global="${HOME}/.config/dotfiles/claude/settings.json"
+local="${HOME}/.config/dotfiles-priv/claude/${machine}/settings.json"
+out="${HOME}/.claude/settings.json"
+
+for f in "$global" "$local"; do
+  if [ ! -f "$f" ]; then
+    echo "error: $f not found" >&2
+    exit 1
+  fi
+done
+
+comment="AUTO-GENERATED — do not edit directly. Generated from: ${global}, ${local}"
+
+jq -s --arg comment "$comment" '
+  .[0] as $c | .[1] as $m |
+  ($c * $m) |
+  .permissions.allow = (($c.permissions.allow + $m.permissions.allow) | unique) |
+  {"//": $comment} + .
+' "$global" "$local" > "$out"
+
+echo "wrote $out"
