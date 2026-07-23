@@ -4,12 +4,12 @@
 # arrays instead of joining them.
 set -euo pipefail
 
-if [ $# -ne 1 ]; then
-  echo "Usage: $(basename "$0") <machine-name>" >&2
+if [ $# -gt 1 ]; then
+  echo "Usage: $(basename "$0") [machine-name]" >&2
   exit 1
 fi
 
-machine="$1"
+machine="${1:-$(hostname)}"
 global="${HOME}/.config/dotfiles/claude/settings.json"
 local="${HOME}/.config/dotfiles-priv/claude/${machine}/settings.json"
 out="${HOME}/.claude/settings.json"
