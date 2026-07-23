@@ -23,6 +23,10 @@ done
 
 comment="AUTO-GENERATED — do not edit directly. Generated from: ${global}, ${local}"
 
+# Drop the read-only bit from a previous run so this write can land, then reapply it after —
+# makes accidental hand-edits fail loudly instead of silently drifting from the versioned sources.
+[ -f "$out" ] && chmod u+w "$out"
+
 jq -s --arg comment "$comment" '
   .[0] as $c | .[1] as $m |
   ($c * $m) |
@@ -30,4 +34,6 @@ jq -s --arg comment "$comment" '
   {"//": $comment} + .
 ' "$global" "$local" > "$out"
 
-echo "wrote $out"
+chmod a-w "$out"
+
+echo "wrote $out (read-only)"
