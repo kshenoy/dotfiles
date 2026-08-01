@@ -28,9 +28,13 @@ comment="AUTO-GENERATED — do not edit directly. Generated from: ${global}, ${l
 [ -f "$out" ] && chmod u+w "$out"
 
 jq -s --arg comment "$comment" '
+  def dedupe: reduce .[] as $x ([]; if any(.[]; . == $x) then . else . + [$x] end);
   .[0] as $c | .[1] as $m |
   ($c * $m) |
-  .permissions.allow = (($c.permissions.allow + $m.permissions.allow) | unique) |
+  .permissions.allow = ((($c.permissions.allow // []) + ($m.permissions.allow // [])) | dedupe) |
+  .permissions.deny = ((($c.permissions.deny // []) + ($m.permissions.deny // [])) | dedupe) |
+  .permissions.ask = ((($c.permissions.ask // []) + ($m.permissions.ask // [])) | dedupe) |
+  if (.permissions.ask | length) == 0 then .permissions |= del(.ask) else . end |
   {"//": $comment} + .
 ' "$global" "$local" > "$out"
 
