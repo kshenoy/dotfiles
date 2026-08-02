@@ -35,6 +35,7 @@ jq -s --arg comment "$comment" '
   .permissions.deny = ((($c.permissions.deny // []) + ($m.permissions.deny // [])) | dedupe) |
   .permissions.ask = ((($c.permissions.ask // []) + ($m.permissions.ask // [])) | dedupe) |
   if (.permissions.ask | length) == 0 then .permissions |= del(.ask) else . end |
+  if (.permissions.deny | length) == 0 then .permissions |= del(.deny) else . end |
   {"//": $comment} + .
 ' "$global" "$local" > "$out"
 
