@@ -4,12 +4,12 @@
 # arrays instead of joining them.
 set -euo pipefail
 
-if [ $# -ne 1 ]; then
-  echo "Usage: $(basename "$0") <machine-name>" >&2
+if [ $# -gt 1 ]; then
+  echo "Usage: $(basename "$0") [machine-name]" >&2
   exit 1
 fi
 
-machine="$1"
+machine="${1:-$(hostname)}"
 global="${HOME}/.config/dotfiles/claude/settings.json"
 local="${HOME}/.config/dotfiles-priv/claude/${machine}/settings.json"
 out="${HOME}/.claude/settings.json"
@@ -23,11 +23,22 @@ done
 
 comment="AUTO-GENERATED — do not edit directly. Generated from: ${global}, ${local}"
 
+# Drop the read-only bit from a previous run so this write can land, then reapply it after —
+# makes accidental hand-edits fail loudly instead of silently drifting from the versioned sources.
+[ -f "$out" ] && chmod u+w "$out"
+
 jq -s --arg comment "$comment" '
+  def dedupe: reduce .[] as $x ([]; if any(.[]; . == $x) then . else . + [$x] end);
   .[0] as $c | .[1] as $m |
   ($c * $m) |
-  .permissions.allow = (($c.permissions.allow + $m.permissions.allow) | unique) |
+  .permissions.allow = ((($c.permissions.allow // []) + ($m.permissions.allow // [])) | dedupe) |
+  .permissions.deny = ((($c.permissions.deny // []) + ($m.permissions.deny // [])) | dedupe) |
+  .permissions.ask = ((($c.permissions.ask // []) + ($m.permissions.ask // [])) | dedupe) |
+  if (.permissions.ask | length) == 0 then .permissions |= del(.ask) else . end |
+  if (.permissions.deny | length) == 0 then .permissions |= del(.deny) else . end |
   {"//": $comment} + .
 ' "$global" "$local" > "$out"
 
-echo "wrote $out"
+chmod a-w "$out"
+
+echo "wrote $out (read-only)"
