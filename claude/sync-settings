@@ -11,7 +11,7 @@ fi
 
 machine="${1:-$(hostname)}"
 global="${HOME}/.config/dotfiles/claude/settings.json"
-local="${HOME}/.config/dotfiles-priv/claude/${machine}/settings.json"
+local="${HOME}/.config/dotfiles-priv/claude/hosts/${machine}/settings.json"
 out="${HOME}/.claude/settings.json"
 
 for f in "$global" "$local"; do
