@@ -160,16 +160,6 @@ diff-upstream-impl = "!f() {\
 dsu = "!git diff-upstream-impl ds"
 dtu = "!git diff-upstream-impl dt"
 
-# Fetch origin/BRANCH. eg.
-# - git fob BRANCH  → fetch origin/BRANCH
-# - git fob         → fetch tracking upstream (falls back to current branch name if no upstream set)
-fob = "!f() {\
-  branch=\"${1:-$(git resolve-upstream)}\";\
-  branch=\"${branch#origin/}\";\
-  git fetch origin \"$branch\";\
-}; f"
-fom = !git fob main
-
 # Delete remote-tracking refs not tracked by any local branch
 # (needs bash -c explicitly since process substitution <(...) is not POSIX sh)
 remote-prune = "!bash -c 'f() { \
