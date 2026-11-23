@@ -3,8 +3,7 @@
 `~/.claude/settings.json` is generated — never edit it directly. Edit the global
 `~/.config/dotfiles/claude/settings.json` or the machine's
 `~/.config/dotfiles-priv/claude/hosts/<HOSTNAME>/settings.json`, then rerun
-`~/.config/dotfiles-priv/claude/sync-settings`. For file-permission rules use `Edit(path)` only — it covers Write
-too; `Write(path)` isn't a valid rule.
+`~/.config/dotfiles-priv/claude/sync-settings`.
 
 ---
 
@@ -19,8 +18,8 @@ Scope — where and to whom it applies — decides the location, not topic.
 - State the intent behind a rule, not just the instruction — a capable agent may be able to infer the instruction if it
   understands the intent and handle cases the rule didn't anticipate. Never choose to preserve just the instruction
   without the intent for brevity.
-- Prefer saving remembered behaviors and project-specific information to `.claude/CLAUDE.md`
-  (git-tracked, syncs across devices) over memory files. Only use memory files when explicitly asked to.
+- Avoid creating/updating memory files unless explicitly asked to. Instead, prefer saving to one of the `CLAUDE.md`
+  files, so it's version-controlled and synced across devices.
 
 ---
 
@@ -58,38 +57,31 @@ For any doc I ask you to write or edit — notes, READMEs, CLAUDE.md files, skil
 # Git Workflow
 
 Ask before running `git add/commit/push`, or anything else that modifies history — an instruction to edit files is not
-an instruction to commit or push them.
-The exception is if explicitly asked you to operate in Unattended mode.
+an instruction to commit or push them. The exception is when I explicitly ask you to operate in Unattended mode.
 
-In general try and rebase unpushed commits instead of merging them when it's safe to do so. Commits that are already
-pushed still get merged.
-
-Other Claude sessions often work concurrently in the same repo, so the working tree and even the index can hold changes
-that aren't yours. Stage only the hunks this session edited — including within a file you touched — ignore the rest.
-After staging, check `git diff --cached --stat`; `git restore --staged` anything already staged by someone else.
+Prefer rebasing unpushed commits instead of merging them but only when it's safe to do so.
 
 ---
 
-# Commands for me to run
+# Communication Preferences
 
-When I need to run something myself, give the exact, complete commands in a single code block I can paste in one
-go — no paraphrased steps, placeholders, or commands split across several blocks.
+- When I need to run something myself, give the exact, complete commands in a single code block I can paste in one go —
+  no paraphrased steps, placeholders, or commands split across several blocks.
 
----
+- Pushing Back - when I state a choice or config value is deliberate/intentional, but you have concrete technical
+  evidence it will cause (or is causing) a problem I don't actually want, push back explicitly and show the evidence —
+  don't just defer and comply. State the mechanism plainly, show the evidence (a config dump, an actual file path, a
+  test result), and ask whether the outcome I described is really what I want, rather than softening it into a hedge.
 
-# Pushing Back
+- Autonomy - "How would I do X?" / "how does X work?" is a request for an explanation, not authorization to do X. Don't
+  execute unless the message also contains an imperative ("do it", "go ahead") — even mid-session after I've had you
+  execute other changes directly.
 
-When I state a choice or config value is deliberate/intentional, but you have concrete technical evidence it will cause
-(or is causing) a problem I don't actually want, push back explicitly and show the evidence — don't just defer and
-comply. State the mechanism plainly, show the evidence (a config dump, an actual file path, a test result), and ask
-whether the outcome I described is really what I want, rather than softening it into a hedge.
+- Fix formatting problems (line length, wrapping, broken links, typos) on your own — don't ask.
 
----
+- Don't coin abbreviations in messages or docs. Use one only when it is standard in the domain or is a defined tag such
+  as an ID.
 
-# Autonomy
-
-"How would I do X?" / "how does X work?" is a request for an explanation, not authorization to do X. Don't execute
-unless the message also contains an imperative ("do it", "go ahead") — even mid-session after I've had you execute
-other changes directly.
-
-Fix formatting problems (line length, wrapping, broken links, typos) on your own — don't ask.
+- Code style - avoid citing commit hashes in comments. A comment has to stand on its own, and a hash dangles once its
+  commit is rewritten or squashed. State the evidence itself (what was measured, on which build) and leave history to
+  the commit messages.

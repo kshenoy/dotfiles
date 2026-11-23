@@ -31,7 +31,6 @@
       "WebSearch"
     ]
   },
-  "agentPushNotifEnabled": true,
   "//autoMemoryEnabled": "Off: memory is machine-local and unreviewed; durable rules live in version-controlled CLAUDE.md files instead",
   "autoMemoryEnabled": false
 }

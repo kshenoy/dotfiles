@@ -27,9 +27,7 @@ entry per session; if it wouldn't be worth keeping on a topic page, it isn't wor
 A heading, a table, a callout, a numbered/checkbox list — use the actual Markdown/Obsidian syntax for what the
 content is, not bold text or plain prose standing in for it. This isn't just cosmetic: a heading is what gives
 content an anchor other pages can link to (`[[Page#Heading]]`) — bold-inline text has none, so anything meant to
-be referenced from elsewhere has to be a real heading, not an approximation of one. A vault's own `CLAUDE.md` may
-name specific content types this applies to (e.g. HomeLab's Gotchas) — those are instances of this principle, not
-separate rules.
+be referenced from elsewhere has to be a real heading, not an approximation of one.
 
 ## Tasks
 
@@ -41,11 +39,10 @@ task; the vault README's `tasks` query lists what's open.
 
 To finish one, mark it `[x]` (done) or `[-]` (cancelled), write the resolution in its indented lines, and commit.
 
-Task status and knowledge retention are orthogonal. Whether something is tracked with a status annotation and whether
-its content is worth retaining are two separate questions — don't conflate "the task is done/cancelled" with "this is
-now just history." The intent here is to capture details of the completed task in git history and clean it up once done.
-So, if it's worth preserving, remove the status annotation and keep it as ordinary content on the page; if not, delete
-it. In either case, commit again.
+Whether something is tracked with a status annotation and whether its content is worth retaining are two separate
+questions — don't conflate "the task is done/cancelled" with "this is now just history." The intent is to capture
+details of the completed task in git history and clean it up once done. So, if it's worth preserving, remove the status
+annotation and keep it as ordinary content on the page; if not, delete it. In either case, commit again.
 
 ## Formatting
 
