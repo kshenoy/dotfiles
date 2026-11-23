@@ -12,13 +12,15 @@ too; `Write(path)` isn't a valid rule.
 
 Scope — where and to whom it applies — decides the location, not topic.
 
-- For people (or people and Claude): the project's `README.md`.
+- For human-readable content (or people and Claude): the project's `README.md`.
 - For Claude only — scoped by breadth: this global file or one it includes (general); the machine
   `~/.claude/CLAUDE.md` (this machine's environment); the repo's `.claude/CLAUDE.md` (one project).
 - Add only what a capable agent wouldn't do by default or easily discover; over-specifying constrains judgment.
 - State the intent behind a rule, not just the instruction — a capable agent may be able to infer the instruction if it
   understands the intent and handle cases the rule didn't anticipate. Never choose to preserve just the instruction
   without the intent for brevity.
+- Prefer saving remembered behaviors and project-specific information to `.claude/CLAUDE.md`
+  (git-tracked, syncs across devices) over memory files. Only use memory files when explicitly asked to.
 
 ---
 
@@ -53,13 +55,18 @@ For any doc I ask you to write or edit — notes, READMEs, CLAUDE.md files, skil
 
 ---
 
-# Autonomy
+# Git Workflow
 
-"How would I do X?" / "how does X work?" is a request for an explanation, not authorization to do X. Don't execute
-unless the message also contains an imperative ("do it", "go ahead") — even mid-session after I've had you execute
-other changes directly.
+Ask before running `git add/commit/push`, or anything else that modifies history — an instruction to edit files is not
+an instruction to commit or push them.
+The exception is if explicitly asked you to operate in Unattended mode.
 
-Fix formatting problems (line length, wrapping, broken links, typos) on your own — don't ask.
+In general try and rebase unpushed commits instead of merging them when it's safe to do so. Commits that are already
+pushed still get merged.
+
+Other Claude sessions often work concurrently in the same repo, so the working tree and even the index can hold changes
+that aren't yours. Stage only the hunks this session edited — including within a file you touched — ignore the rest.
+After staging, check `git diff --cached --stat`; `git restore --staged` anything already staged by someone else.
 
 ---
 
@@ -70,16 +77,19 @@ go — no paraphrased steps, placeholders, or commands split across several bloc
 
 ---
 
-# Consumer product claims
-
-When I have a consumer device or its companion app in hand, don't assert its UI capabilities from docs or web
-research — ask me to check, or mark the claim as unverified.
-
----
-
 # Pushing Back
 
 When I state a choice or config value is deliberate/intentional, but you have concrete technical evidence it will cause
 (or is causing) a problem I don't actually want, push back explicitly and show the evidence — don't just defer and
 comply. State the mechanism plainly, show the evidence (a config dump, an actual file path, a test result), and ask
 whether the outcome I described is really what I want, rather than softening it into a hedge.
+
+---
+
+# Autonomy
+
+"How would I do X?" / "how does X work?" is a request for an explanation, not authorization to do X. Don't execute
+unless the message also contains an imperative ("do it", "go ahead") — even mid-session after I've had you execute
+other changes directly.
+
+Fix formatting problems (line length, wrapping, broken links, typos) on your own — don't ask.
