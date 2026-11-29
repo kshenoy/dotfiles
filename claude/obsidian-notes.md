@@ -14,20 +14,13 @@ information lives rather than summarizing it, so the details that matter are onl
 answering, proposing, editing, or diagnosing anything an index covers, read the linked page in full instead of
 reasoning from the index line, and don't wait to be told where to look.
 
-## Avoid changelog language
+## History goes in the daily note
 
-A topic page describes the current state, so a reader gets the truth without replaying how it got there — "moved X
-to Y" makes them reconstruct the present from its history. What happened, step by step, goes in that day's daily
-note instead, where the vault keeps one: git holds the complete record but is cumbersome to search, so the daily
-note is the browsable one.
-
-Either way, capture only what can't be cheaply reconstructed and will help later — context that isn't available
-elsewhere, not a reference manual.
-
-## One home per fact
-
-State a fact once, on the page it belongs to. Everywhere else references it with a link, not a paraphrase — a
-shorter restatement is still a duplicate, and duplicates drift apart.
+The global "Writing docs" rules apply to every note: current state, one home per fact, only what's expensive to
+rediscover. Anything that's useful going forward goes on the topic page, as always. Log-style content — what was done
+and in what order — that clears that same bar goes in that day's daily note instead, where the vault keeps one: git
+holds the complete record but is cumbersome to search, so the daily note is the browsable one. Nothing requires an
+entry per session; if it wouldn't be worth keeping on a topic page, it isn't worth a journal line either.
 
 ## Use real structure, not text that mimics it
 

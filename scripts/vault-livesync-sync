@@ -15,7 +15,7 @@
 # On a "diverged" stop, the commit is real but stuck ONLY in this clone — it never
 # reached origin/livesync, so no Claude session's own merge will ever see it on its
 # own. Do NOT reset --hard first. Recovery procedure:
-# [[Obsidian LiveSync#Recovering a stuck "diverged" stop]] in the HomeLab vault.
+# [[Obsidian#Recovering a stuck "diverged" stop]] in the HomeLab vault.
 
 set -uo pipefail
 
