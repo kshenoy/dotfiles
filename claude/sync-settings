@@ -1,17 +1,18 @@
 #!/usr/bin/env bash
 # Combine the global claude settings.json with a machine-specific one, writing the result to ~/.claude/settings.json.
+# The machine-specific file is given as a path; it defaults to hosts/<hostname>/settings.json.
 # permissions.allow is concatenated and deduped rather than overwritten, since jq's object merge (*) replaces
 # arrays instead of joining them.
 set -euo pipefail
 
 if [ $# -gt 1 ]; then
-  echo "Usage: $(basename "$0") [machine-name]" >&2
+  echo "Usage: $(basename "$0") [local-settings-file]" >&2
   exit 1
 fi
 
-machine="${1:-$(hostname)}"
 global="${HOME}/.config/dotfiles/claude/settings.json"
-local="${HOME}/.config/dotfiles-priv/claude/hosts/${machine}/settings.json"
+# Full path to the machine-specific settings file; defaults to this host's file in dotfiles-priv.
+local="${1:-${HOME}/.config/dotfiles-priv/claude/hosts/$(hostname)/settings.json}"
 out="${HOME}/.claude/settings.json"
 
 for f in "$global" "$local"; do
