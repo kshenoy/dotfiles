@@ -1,5 +1,7 @@
 {
-  "theme": "custom:catppuccin-mocha",
+  "//autoMemoryEnabled": "Disabled globally as memory is machine-local; override this locally. Prefer putting durable rules in CLAUDE.md as that is version-controlled.",
+  "autoMemoryEnabled": false,
+  "skipDangerousModePermissionPrompt": true,
   "tui": "fullscreen",
   "permissions": {
     "allow": [
@@ -30,7 +32,5 @@
       "WebFetch",
       "WebSearch"
     ]
-  },
-  "//autoMemoryEnabled": "Off: memory is machine-local and unreviewed; durable rules live in version-controlled CLAUDE.md files instead",
-  "autoMemoryEnabled": false
+  }
 }
