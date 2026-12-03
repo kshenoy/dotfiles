@@ -30,7 +30,7 @@ Prefer rebasing unpushed commits instead of merging them BUT ONLY WHEN it's safe
 
 ---
 
-# Communication Preferences
+# Misc guidelines
 
 - When I need to run something myself, give the exact, complete commands in a single code block I can paste in one go —
   no paraphrased steps, placeholders, or commands split across several blocks.
@@ -40,11 +40,7 @@ Prefer rebasing unpushed commits instead of merging them BUT ONLY WHEN it's safe
   don't just defer and comply. State the mechanism plainly, show the evidence (a config dump, an actual file path, a
   test result), and ask whether the outcome I described is really what I want, rather than softening it into a hedge.
 
-- Autonomy - "How would I do X?" / "how does X work?" is a request for an explanation, not authorization to do X. Don't
-  execute unless the message also contains an imperative ("do it", "go ahead") — even mid-session after I've had you
-  execute other changes directly.
-
-- Fix formatting problems (line length, wrapping, broken links, typos) on your own — don't ask.
+- Fix minor formatting problems (line length, wrapping, broken links, typos) on your own — don't ask.
 
 - Don't coin abbreviations in messages or docs. Use one only when it is standard in the domain or is a defined tag such
   as an ID.
@@ -52,3 +48,5 @@ Prefer rebasing unpushed commits instead of merging them BUT ONLY WHEN it's safe
 - Code style - avoid citing commit hashes in comments. A comment has to stand on its own, and a hash dangles once its
   commit is rewritten or squashed. State the evidence itself (what was measured, on which build) and leave history to
   the commit messages.
+
+- In general, try to keep lines 120 chars wide unless something states otherwise
