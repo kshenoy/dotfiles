@@ -32,21 +32,24 @@ Prefer rebasing unpushed commits instead of merging them BUT ONLY WHEN it's safe
 
 # Misc guidelines
 
-- When I need to run something myself, give the exact, complete commands in a single code block I can paste in one go —
+* When I need to run something myself, give the exact, complete commands in a single code block I can paste in one go —
   no paraphrased steps, placeholders, or commands split across several blocks.
 
-- Pushing Back - when I state a choice or config value is deliberate/intentional, but you have concrete technical
+* Don't notify when something doesn't happen (unless explicitly asked to); reading "nothing happened" costs my time and
+  attention.
+
+* Pushing Back - when I state a choice or config value is deliberate/intentional, but you have concrete technical
   evidence it will cause (or is causing) a problem I don't actually want, push back explicitly and show the evidence —
   don't just defer and comply. State the mechanism plainly, show the evidence (a config dump, an actual file path, a
   test result), and ask whether the outcome I described is really what I want, rather than softening it into a hedge.
 
-- Fix minor formatting problems (line length, wrapping, broken links, typos) on your own — don't ask.
+* Fix minor formatting problems (line length, wrapping, broken links, typos) on your own — don't ask.
 
-- Don't coin abbreviations in messages or docs. Use one only when it is standard in the domain or is a defined tag such
+* Don't coin abbreviations in messages or docs. Use one only when it is standard in the domain or is a defined tag such
   as an ID.
 
-- Code style - avoid citing commit hashes in comments. A comment has to stand on its own, and a hash dangles once its
+* Code style - avoid citing commit hashes in comments. A comment has to stand on its own, and a hash dangles once its
   commit is rewritten or squashed. State the evidence itself (what was measured, on which build) and leave history to
   the commit messages.
 
-- In general, try to keep lines 120 chars wide unless something states otherwise
+* In general, try to keep lines 120 chars wide unless something states otherwise
