@@ -1,0 +1,107 @@
+#!/usr/bin/env bash
+# clod <name> -- attach to the running Claude session with that name (genie agents --json; exact match first, then a
+# unique substring match). With no name, list the sessions.
+#
+# A shell started from a genie session inherits genie's PyInstaller variables (_PYI_*), which point a new genie at the
+# parent's extraction directory under /tmp. Once that directory is gone, genie fails to load its Python library, so
+# clear them first.
+set -euo pipefail
+
+usage() {
+  cat <<'EOF'
+Usage: clod [NAME]
+       clod -h | --help
+
+Attach this terminal to a running Claude session, found by name.
+
+  clod          List the running sessions: name, short ID, kind, status, directory.
+  clod NAME     Attach to the running session named NAME. An exact name wins; otherwise NAME may be any part of
+                one session's name. If it matches several, they are listed and nothing is attached. If no
+                running session matches, resume the saved conversation instead (genie --resume NAME).
+
+What happens, by session:
+  background    Attached, whether working or idle. Detach with Left arrow on an empty prompt, /exit, or
+                Ctrl+C twice; detaching leaves the session running.
+  interactive   Not attached: it is open in its own terminal. clod prints its tmux pane, if it is in one, and
+                the command to switch to it. Don't resume it elsewhere while it is open, since both copies would
+                write to one transcript.
+  stopped       Resumed with genie --resume NAME. genie resolves names in the current repository, so run
+                clod from it; a name it can't resolve exactly opens its session picker with NAME filled in.
+
+Examples:
+  clod
+  clod sl_1x3d_bringup_dev2
+  clod dev2
+EOF
+}
+
+case ${1-} in
+  -h | --help)
+    usage
+    exit 0
+    ;;
+  -*)
+    echo "clod: unknown option '$1'" >&2
+    usage >&2
+    exit 2
+    ;;
+esac
+if [[ $# -gt 1 ]]; then
+  usage >&2
+  exit 2
+fi
+
+genie_clean() {
+  env -u _PYI_APPLICATION_HOME_DIR -u _PYI_ARCHIVE_FILE -u _PYI_PARENT_PROCESS_LEVEL -u _PYI_LINUX_PROCESS_NAME genie "$@"
+}
+
+agents=$(genie_clean agents --json)
+
+if [[ $# -eq 0 ]]; then
+  jq -r '.[] | [.name, (.id // "-"), .kind, .status, .cwd] | @tsv' <<<"$agents" | column -t -s $'\t'
+  exit 0
+fi
+
+name=$1
+matches=$(jq -c --arg n "$name" '[.[] | select(.name == $n)]' <<<"$agents")
+if [[ $(jq 'length' <<<"$matches") -eq 0 ]]; then
+  matches=$(jq -c --arg n "$name" '[.[] | select(.name | contains($n))]' <<<"$agents")
+fi
+
+case $(jq 'length' <<<"$matches") in
+  0)
+    # Not running: resume the saved conversation. genie resolves names in this repository; a name it can't resolve
+    # exactly opens its session picker with NAME as the search term.
+    echo "clod: no running session named '$name'; resuming it with 'genie --resume $name'" >&2
+    exec env -u _PYI_APPLICATION_HOME_DIR -u _PYI_ARCHIVE_FILE -u _PYI_PARENT_PROCESS_LEVEL -u _PYI_LINUX_PROCESS_NAME \
+      genie --resume "$name"
+    ;;
+  1) ;;
+  *)
+    echo "clod: '$name' matches more than one session:" >&2
+    jq -r '.[] | "  " + .name + "  (" + .kind + ", " + .cwd + ")"' <<<"$matches" >&2
+    exit 1
+    ;;
+esac
+
+session=$(jq -c '.[0]' <<<"$matches")
+id=$(jq -r '.id // empty' <<<"$session")
+if [[ -z $id ]]; then
+  pid=$(jq -r '.pid' <<<"$session")
+  echo "clod: '$(jq -r '.name' <<<"$session")' is an interactive session (pid $pid), open in its own terminal;" \
+       "attach works only for background sessions." >&2
+  # Point at its tmux pane, read from the session process's environment (readable only for our own processes on this
+  # host)
+  if procenv=$(tr '\0' '\n' <"/proc/$pid/environ" 2>/dev/null); then
+    pane=$(sed -n 's/^TMUX_PANE=//p' <<<"$procenv")
+    socket=$(sed -n 's/^TMUX=\([^,]*\),.*/\1/p' <<<"$procenv")
+    if [[ -n $pane && -n $socket ]] \
+       && loc=$(tmux -S "$socket" display -p -t "$pane" '#{session_name}:#{window_index}.#{pane_index}' 2>/dev/null); then
+      echo "clod: it is in tmux pane $loc. Switch to it with: tmux switch-client -t '$loc'" >&2
+    fi
+  fi
+  exit 1
+fi
+
+exec env -u _PYI_APPLICATION_HOME_DIR -u _PYI_ARCHIVE_FILE -u _PYI_PARENT_PROCESS_LEVEL -u _PYI_LINUX_PROCESS_NAME \
+  genie attach "$id"
