@@ -7,7 +7,7 @@ MKLINK := ln -svTf
 CWD := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 
 
-all: dotfiles-priv base16-fzf base16-shell bash emacs fish git nvim tmux vim links
+all: dotfiles-priv base16-fzf base16-shell bash emacs fish git herdr nvim tmux vim links
 
 
 #== dotfiles-priv ======================================================================================================
@@ -79,6 +79,14 @@ git/config git/ignore &: git/git.org
 	${TANGLE} $<
 ${XDG_CONFIG_HOME}/git &:
 	@${MKLINK} ${CWD}/git $@
+
+
+#== herdr ==============================================================================================================
+# Link only the config file: herdr keeps its sockets, logs and session state in the same directory
+herdr: ${XDG_CONFIG_HOME}/herdr/config.toml
+${XDG_CONFIG_HOME}/herdr/config.toml:
+	@mkdir -p $(dir $@)
+	@${MKLINK} ${CWD}/herdr/config.toml $@
 
 
 #== nvim =================================================================================================================

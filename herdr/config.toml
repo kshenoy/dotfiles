@@ -1,0 +1,35 @@
+onboarding = false
+
+[theme]
+name = "catppuccin"
+auto_switch = false
+
+# The built-in catppuccin theme is Mocha; override it with Frappé to match the rest of my setup.
+# Placement follows the herdr-catppuccin layout (built for the herdr desktop app, so not usable here directly).
+[theme.custom]
+panel_bg      = "#303446"   # base
+sidebar_bg    = "#292c3c"   # mantle
+active_row_bg = "#4a4e62"
+selection_bg  = "#494e63"
+accent        = "#ca9ee6"   # mauve
+# Palette slots, named as in Catppuccin
+text          = "#c6d0f5"
+subtext0      = "#a5adce"
+overlay1      = "#838ba7"
+overlay0      = "#737994"
+surface1      = "#51576d"
+surface0      = "#414559"
+red           = "#e78284"
+peach         = "#ef9f76"
+yellow        = "#e5c890"
+green         = "#a6d189"
+teal          = "#81c8be"
+blue          = "#8caaee"
+mauve         = "#ca9ee6"
+
+[keys]
+# Same prefix as tmux: ctrl+b is readline's and vim's page-back, and ctrl+a is readline's start-of-line
+prefix = "ctrl+space"
+# vim's C-w s / C-w v for splits; herdr's default prefix+s for settings moves to '.', the macOS settings shortcut
+split_horizontal = "prefix+s"
+settings = "prefix+."

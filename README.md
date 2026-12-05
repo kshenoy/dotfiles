@@ -4,7 +4,7 @@ Personal dotfiles — public half of a two-repo split:
 
 | Repo | Contents |
 |------|----------|
-| `dotfiles/` (this repo) | bash, fish, tmux, vim, fzf, starship, bat, alacritty, ghostty, git, vscode, emacs/doom |
+| `dotfiles/` (this repo) | bash, fish, tmux, herdr, vim, fzf, starship, bat, alacritty, ghostty, git, vscode, emacs/doom |
 | `dotfiles-priv/` | Work-specific overrides, AMD/TI scripts, SSH config |
 
 ## Structure
@@ -15,6 +15,7 @@ fish/         config.fish, conf.d/, functions/
 fzf/          fzf.bash (setup), fzf_functions.bash, key-bindings.bash, themes/
 git/          config, ignore
 tmux/         tmux.conf, tmuxw.bash (wrapper), tmux_completion.bash
+herdr/        config.toml (terminal workspace manager; replacing tmux)
 vim/          vimrc, gvimrc, plugin packs
 doom/         Doom Emacs config
 alacritty/    Terminal config
