@@ -45,7 +45,7 @@ bashrc
 ## Key conventions
 
 **fzf bindings** use a `C-f` prefix instead of fzf's defaults (`C-t`/`M-c`).
-Git bindings use `C-g` via fzf-git.sh. See `fzf/key-bindings.bash` and `fish/conf.d/fzf.fish`.
+Git bindings use `C-g` via fzf-git.sh. See `fzf/key-bindings.bash` and `fish/conf.d/60-fzf.fish`.
 
 **Function naming** uses `-` as namespace separator for public functions (`fzf-git-status`, etc.)
 matching fzf-git.sh conventions — bare `::` is invalid in POSIX/sh mode. A leading `__` marks a
@@ -53,4 +53,4 @@ private helper not meant to be called directly (`tmuxw`'s `__exe`/`__rename_pane
 `bash/utils/query.sh`'s `__help`/`__parse_args`/etc.).
 
 **FZF_HOME** points to the fzf install (`~/.local/install/fzf`); **FZF_GIT_HOME** independently
-points to the fzf-git.sh install (`~/.local/install/fzf-git.sh`). Both silently no-op if unset.
+points to the fzf-git.sh install (`~/.local/share/fzf-git.sh`). Both silently no-op if unset.

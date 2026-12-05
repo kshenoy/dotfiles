@@ -21,9 +21,7 @@ fzf --fish | source
 
 # Source fzf-git.sh for enhanced git integration
 # (our custom bindings below will override some of its defaults)
-# FZF_GIT_HOME should be set to the fzf-git.sh repo directory before this file is sourced.
-# Machine-specific conf.d files (e.g. Kartiks-MacBook-Pro.local.fish) sort before this
-# file alphabetically, so they are the right place to set FZF_GIT_HOME.
+# FZF_GIT_HOME (the fzf-git.sh repo directory) is set per host in 00-host-init.fish; without it, this is skipped.
 if set -q FZF_GIT_HOME; and test -f $FZF_GIT_HOME/fzf-git.fish
     source $FZF_GIT_HOME/fzf-git.fish
 

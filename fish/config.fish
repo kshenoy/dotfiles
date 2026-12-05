@@ -1,15 +1,3 @@
-if status is-interactive
-    # Commands to run in interactive sessions can go here
-end
-
-fish_add_path ~/.local/bin
-fish_add_path ~/.cargo/bin
-
-set -gx EDITOR nvim
-
-fish_config theme choose catppuccin-frappe
-
-# Use starship prompt (https://starship.rs/)
-starship init fish | source
-
-command -q zoxide && zoxide init --cmd j fish | source
+# Intentionally minimal: configuration lives in conf.d/ (one file per topic, sourced in the order of its numeric
+# prefix) and functions/ (one autoloaded function per file). Per-host overrides: the `switch (hostname)` in
+# 00-host-init.fish.

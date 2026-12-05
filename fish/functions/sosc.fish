@@ -1,4 +1,6 @@
-function sosc
+function sosc --description 'Re-source config.fish and every conf.d file, in load order'
     source ~/.config/fish/config.fish
-    source ~/.config/fish/conf.d/config.local.fish
+    for f in ~/.config/fish/conf.d/*.fish
+        source $f
+    end
 end
