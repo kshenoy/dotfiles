@@ -5,6 +5,10 @@
 # A shell started from a genie session inherits genie's PyInstaller variables (_PYI_*), which point a new genie at the
 # parent's extraction directory under /tmp. Once that directory is gone, genie fails to load its Python library, so
 # clear them first.
+#
+# herdr (a terminal workspace manager for coding agents) identifies the agent in a pane by its foreground process, and
+# genie's chain of wrapper processes hides claude from it. A session that clod resumes or attaches therefore sets
+# HERDR_AGENT=claude, herdr's own hint for this, so it shows up in herdr's sidebar and `herdr agent list`.
 set -euo pipefail
 
 usage() {
@@ -22,9 +26,9 @@ Attach this terminal to a running Claude session, found by name.
 What happens, by session:
   background    Attached, whether working or idle. Detach with Left arrow on an empty prompt, /exit, or
                 Ctrl+C twice; detaching leaves the session running.
-  interactive   Not attached: it is open in its own terminal. clod prints its tmux pane, if it is in one, and
-                the command to switch to it. Don't resume it elsewhere while it is open, since both copies would
-                write to one transcript.
+  interactive   Not attached: it is open in its own terminal. clod prints its tmux or herdr pane, if it is in
+                one, and the command to switch to it. Don't resume it elsewhere while it is open, since both
+                copies would write to one transcript.
   stopped       Resumed with genie --resume NAME. genie resolves names in the current repository, so run
                 clod from it; a name it can't resolve exactly opens its session picker with NAME filled in.
 
@@ -74,7 +78,7 @@ case $(jq 'length' <<<"$matches") in
     # exactly opens its session picker with NAME as the search term.
     echo "clod: no running session named '$name'; resuming it with 'genie --resume $name'" >&2
     exec env -u _PYI_APPLICATION_HOME_DIR -u _PYI_ARCHIVE_FILE -u _PYI_PARENT_PROCESS_LEVEL -u _PYI_LINUX_PROCESS_NAME \
-      genie --resume "$name"
+      HERDR_AGENT=claude genie --resume "$name"
     ;;
   1) ;;
   *)
@@ -99,9 +103,18 @@ if [[ -z $id ]]; then
        && loc=$(tmux -S "$socket" display -p -t "$pane" '#{session_name}:#{window_index}.#{pane_index}' 2>/dev/null); then
       echo "clod: it is in tmux pane $loc. Switch to it with: tmux switch-client -t '$loc'" >&2
     fi
+    # Same for herdr: every pane's processes get HERDR_PANE_ID and the server's socket path. Another herdr session
+    # has a different socket, so the switch command then needs that socket too.
+    hpane=$(sed -n 's/^HERDR_PANE_ID=//p' <<<"$procenv")
+    hsock=$(sed -n 's/^HERDR_SOCKET_PATH=//p' <<<"$procenv")
+    if [[ -n $hpane && -n $hsock ]] && HERDR_SOCKET_PATH=$hsock herdr pane get "$hpane" >/dev/null 2>&1; then
+      prefix=
+      [[ $hsock != "${HERDR_SOCKET_PATH-}" ]] && prefix="HERDR_SOCKET_PATH='$hsock' "
+      echo "clod: it is in herdr pane $hpane. Switch to it with: ${prefix}herdr agent focus '$hpane'" >&2
+    fi
   fi
   exit 1
 fi
 
 exec env -u _PYI_APPLICATION_HOME_DIR -u _PYI_ARCHIVE_FILE -u _PYI_PARENT_PROCESS_LEVEL -u _PYI_LINUX_PROCESS_NAME \
-  genie attach "$id"
+  HERDR_AGENT=claude genie attach "$id"
