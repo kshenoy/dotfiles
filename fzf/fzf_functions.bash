@@ -37,7 +37,7 @@ __fzf-insert_at_cursor() {
 #=======================================================================================================================
 _fzf_git_fzf() {
   local fzf_args=(
-    --height 75%
+    --height 100%
     --layout reverse --multi --min-height 20+ --border
     --no-separator --header-border horizontal
     --border-label-pos 2 --color 'label:blue'
