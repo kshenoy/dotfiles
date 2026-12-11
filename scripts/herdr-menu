@@ -1,0 +1,106 @@
+#!/usr/bin/env bash
+# herdr-menu -- pick a herdr action with fzf, so there is no key binding to remember.
+#
+# Meant to run in a herdr popup (see the [[keys.command]] entry in ~/.config/herdr/config.toml). Herdr gives a custom
+# command the pane, tab and workspace that were active when it was launched; the actions below apply to those.
+# Outside a popup, it falls back to the pane it is running in.
+#
+# Herdr has no way to run its keybinding actions by name, so each entry here calls the equivalent `herdr` command.
+# Actions with no command are not listed: clear pane, copy and resize modes, edit scrollback, last pane, the sidebar
+# toggle, detach, goto, and opening a notification's target. "Reload config" reloads the server's config only, not
+# necessarily everything that herdr's own reload-config action reloads. To add an action, write a function and add a
+# line to ACTIONS.
+set -euo pipefail
+
+usage() {
+  cat <<'EOF'
+Usage: herdr-menu            pick an action with fzf
+       herdr-menu --list     print the action names
+       herdr-menu --do NAME  run one action without the menu (a name asked for by a prompt is read from stdin)
+EOF
+}
+
+pane=${HERDR_ACTIVE_PANE_ID:-${HERDR_PANE_ID:-}}
+tab=${HERDR_ACTIVE_TAB_ID:-${HERDR_TAB_ID:-}}
+workspace=${HERDR_ACTIVE_WORKSPACE_ID:-${HERDR_WORKSPACE_ID:-}}
+cwd=${HERDR_ACTIVE_PANE_CWD:-$PWD}
+
+ask() { # ask PROMPT -- read a line, fail if it is empty
+  local value
+  read -r -e -p "$1: " value || return 1
+  [[ -n $value ]] || return 1
+  printf '%s' "$value"
+}
+
+confirm() { # confirm WHAT -- fzf yes/no, default no
+  local answer
+  answer=$(printf 'no\nyes\n' | fzf --prompt="$1? " --height=100% --reverse --no-info) || return 1
+  [[ $answer == yes ]]
+}
+
+# A cancelled or empty prompt must not reach herdr, which would take it as an empty name.
+rename_pane() { local name; name=$(ask 'Pane name') && herdr pane rename "$pane" "$name"; }
+rename_tab() { local name; name=$(ask 'Tab name') && herdr tab rename "$tab" "$name"; }
+rename_workspace() { local name; name=$(ask 'Workspace name') && herdr workspace rename "$workspace" "$name"; }
+new_tab() { herdr tab create --workspace "$workspace" --cwd "$cwd" --focus; }
+new_workspace() { herdr workspace create --cwd "$cwd" --focus; }
+close_pane() { confirm "Close pane $pane" && herdr pane close "$pane"; }
+close_tab() { confirm "Close tab $tab" && herdr tab close "$tab"; }
+close_workspace() { confirm "Close workspace $workspace" && herdr workspace close "$workspace"; }
+reload_config() { herdr server reload-config; }
+
+# name|function, in menu order
+ACTIONS=(
+  "Rename pane|rename_pane"
+  "Rename tab|rename_tab"
+  "Rename workspace|rename_workspace"
+  "New tab|new_tab"
+  "New workspace|new_workspace"
+  "Close pane|close_pane"
+  "Close tab|close_tab"
+  "Close workspace|close_workspace"
+  "Reload config|reload_config"
+)
+
+names() { printf '%s\n' "${ACTIONS[@]%%|*}"; }
+
+function_for() { # function_for NAME
+  local entry
+  for entry in "${ACTIONS[@]}"; do
+    [[ ${entry%%|*} == "$1" ]] && { printf '%s' "${entry#*|}"; return 0; }
+  done
+  return 1
+}
+
+run() { # run NAME -- herdr's JSON reply is shown only on failure, and held until a key is pressed because the popup
+        # closes as soon as this exits
+  local fn reply
+  fn=$(function_for "$1") || { echo "herdr-menu: no action named '$1'" >&2; return 2; }
+  reply=$(mktemp)
+  if ! "$fn" >"$reply"; then
+    echo "herdr-menu: '$1' did not complete" >&2
+    cat "$reply" >&2
+    rm -f "$reply"
+    [[ -t 0 ]] && read -r -n1 -s -p "Press any key to close"
+    return 1
+  fi
+  rm -f "$reply"
+}
+
+case ${1-} in
+  -h | --help) usage ;;
+  --list) names ;;
+  --do)
+    [[ $# -eq 2 ]] || { usage >&2; exit 2; }
+    run "$2"
+    ;;
+  '')
+    [[ -n $pane ]] || { echo "herdr-menu: not running inside herdr (no pane id)" >&2; exit 1; }
+    choice=$(names | fzf --prompt='herdr> ' --height=100% --reverse --no-info) || exit 0
+    run "$choice"
+    ;;
+  *)
+    usage >&2
+    exit 2
+    ;;
+esac

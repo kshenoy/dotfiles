@@ -1,35 +1,113 @@
 onboarding = false
 
+# Ported from ~/.config/tmux/tmux.conf. Each action keeps herdr's default key next to the tmux-style one, so
+# nothing is lost if a chord is swallowed by the terminal.
+
+[ui]
+status_indicators = "symbols"
+# tmux shows its status line at the bottom. Prefix/Navigate/Copy/Resize mode bars temporarily replace it while active.
+tab_bar_position = "bottom"
+# Right side of the tab row, like tmux's status-right: the session name (tmux: #S). Herdr has no token for it, so it is
+# derived from the server's socket: sessions/<name>/herdr.sock, or herdr.sock directly in ~/.config/herdr for "default".
+# Herdr runs it with `sh -lc`, and the login shell takes about 3 seconds here, so the timeout must be longer than that.
+tab_bar_right = [
+  { type = "zoom" },
+  { type = "command", command = 'd=$(dirname "$HERDR_SOCKET_PATH"); [ "$(basename "$(dirname "$d")")" = sessions ] && basename "$d" || echo default', interval_seconds = 3600, timeout_seconds = 30 },
+]
+
 [theme]
-name = "catppuccin"
+name = "terminal"
 auto_switch = false
 
-# The built-in catppuccin theme is Mocha; override it with Frappé to match the rest of my setup.
-# Placement follows the herdr-catppuccin layout (built for the herdr desktop app, so not usable here directly).
+# Catppuccin Frappe greys. panel_bg is the tab bar's background (mantle, darker than the terminal's #303446, and
+# thm_black in the tmux theme); surface0 is the background of inactive tabs (surface1), so they stand out against it.
 [theme.custom]
-panel_bg      = "#303446"   # base
-sidebar_bg    = "#292c3c"   # mantle
-active_row_bg = "#4a4e62"
-selection_bg  = "#494e63"
-accent        = "#ca9ee6"   # mauve
-# Palette slots, named as in Catppuccin
-text          = "#c6d0f5"
-subtext0      = "#a5adce"
-overlay1      = "#838ba7"
-overlay0      = "#737994"
-surface1      = "#51576d"
-surface0      = "#414559"
-red           = "#e78284"
-peach         = "#ef9f76"
-yellow        = "#e5c890"
-green         = "#a6d189"
-teal          = "#81c8be"
-blue          = "#8caaee"
-mauve         = "#ca9ee6"
+panel_bg = "#292c3c"
+surface0 = "#51576d"
+# Active Space and focused Agent row: Frappe surface1, one step darker than the terminal theme's #626880.
+active_row_bg = "#51576d"
 
 [keys]
-# Same prefix as tmux: ctrl+b is readline's and vim's page-back, and ctrl+a is readline's start-of-line
-prefix = "ctrl+space"
-# vim's C-w s / C-w v for splits; herdr's default prefix+s for settings moves to '.', the macOS settings shortcut
-split_horizontal = "prefix+s"
-settings = "prefix+."
+prefix           = "ctrl+space"
+
+##
+# General
+##
+# Default binds:
+# toggle_sidebar           = "prefix+b"
+# goto                     = "prefix+g"
+# open_notification_target = "prefix+o"
+# detach                   = "prefix+q"
+# reload_config            = "prefix+shift+r"
+# help (keybindings)       = "prefix+?"
+##
+settings = "prefix+comma"  # like macOS 'Cmd+,'. I want to use 'prefix+s' for split_horizontal
+
+##
+# Panes
+##
+# Default binds:
+#   swap_pane_left/down/up/right = "prefix+shift+h/j/k/l"
+#   rename_pane                  = "prefix+shift+p"
+#   split_vertical               = "prefix+v"
+#   close_pane                   = "prefix+x"
+#   zoom                         = "prefix+z"
+#   cycle_pane_next              = "prefix+tab"
+#   cycle_pane_previous          = "prefix+shift+tab"
+#   copy_mode                    = "prefix+["
+#   edit_scrollback              = "prefix+e"
+#   resize_mode                  = "prefix+r"
+##
+focus_pane_left                  = ["prefix+ctrl+h", "prefix+h"]
+focus_pane_down                  = ["prefix+ctrl+j", "prefix+j"]
+focus_pane_up                    = ["prefix+ctrl+k", "prefix+k"]
+focus_pane_right                 = ["prefix+ctrl+l", "prefix+l"]
+last_pane                        = "prefix+space"
+split_horizontal                 = "prefix+s"  # To match split_vertical's 'prefix+v'
+
+##
+# Tabs
+##
+# Default binds:
+#   next_tab      = "prefix+n"
+#   previous_tab  = "prefix+p"
+#   rename_tab    = "prefix+shift+t"
+#   close_tab     = "prefix+shift+x"
+#   switch_tab    = "prefix+1..9"
+##
+move_tab_next     = "prefix+>"
+move_tab_previous = "prefix+<"
+new_tab           = "prefix+t"
+
+##
+# Workspaces (uses 'ctrl' as sub-prefix)
+##
+# Default binds:
+#   workspace_picker = "prefix+w"
+##
+next_workspace       = "prefix+ctrl+n"
+previous_workspace   = "prefix+ctrl+p"
+new_workspace        = "prefix+ctrl+w"
+rename_workspace     = "prefix+ctrl+shift+w"
+close_workspace      = "prefix+ctrl+x"
+switch_workspace     = "prefix+ctrl+1..9"
+
+##
+# Agents (uses 'alt' as sub-prefix)
+##
+next_agent     = "prefix+alt+n"
+previous_agent = "prefix+alt+p"
+focus_agent    = "prefix+alt+1..9"
+
+# menu of herdr actions, so no binding has to be remembered (~/.local/bin/herdr-menu). Not prefix+ctrl+space:
+# herdr reserves the prefix pressed twice for sending a literal prefix key to the pane, and disables a binding on it.
+[[keys.command]]
+key = "prefix+:"
+type = "popup"
+command = "herdr-menu"
+description = "action menu"
+width = "50%"
+height = "50%"
+
+[terminal]
+new_cwd = "follow"  # inherits the dir from the source pane or workspace
