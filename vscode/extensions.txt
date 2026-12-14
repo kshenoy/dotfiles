@@ -1,12 +1,1 @@
-asciidoctor.asciidoctor-vscode@4.3.0
-asvetliakov.vscode-neovim@1.20.1
-catppuccin.catppuccin-vsc@3.19.0
-hoovercj.vscode-settings-cycler@1.0.1
-llvm-vs-code-extensions.vscode-clangd@0.6.0
-ms-python.debugpy@2026.6.0
-ms-python.python@2026.14.0
-ms-python.vscode-pylance@2026.4.1
-ms-python.vscode-python-envs@1.46.0
-mshr-h.veriloghdl@1.29.1
-slai.claude-dev@1.7.0
-vscode-icons-team.vscode-icons@13.0.0
+vscodevim.vim@1.33.1
