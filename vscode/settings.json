@@ -74,6 +74,7 @@
     "terminal.integrated.fontFamily": "Iosevka Term Slab",
     "terminal.integrated.lineHeight": 1.1,
     "vscode-neovim.logOutputToConsole": true,
+    "vscode-neovim.neovimInitVimPaths.linux": "/home/kshenoy/.config/dotfiles/vscode/nvim-init.lua",
     "vsicons.dontShowNewVersionMessage": true,
     "window.commandCenter": true,
     "window.customMenuBarAltFocus": false,

@@ -21,7 +21,7 @@ alacritty/    Terminal config
 ghostty/      Terminal config
 starship/     Prompt config
 bat/          Syntax highlighting config
-vscode/       settings.json, keybindings.json
+vscode/       settings.json, keybindings.json, nvim-init.lua (barebones config for vscode-neovim)
 claude/       Claude Code instructions and settings (settings.json is generated; see claude/CLAUDE.md)
 scripts/      standalone helper scripts, some linked into ~/.local/bin
 ```
