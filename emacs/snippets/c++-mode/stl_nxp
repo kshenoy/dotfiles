@@ -1,9 +1,0 @@
-# -*- mode: snippet -*-
-# name: next_permutation
-# key: nxp
-# group: STL Algorithm Mnemonics
-# --
-if (std::next_permutation(std::begin(${1:container}), std::end($1))) {
-  $2
-}
-$0

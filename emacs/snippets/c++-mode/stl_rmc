@@ -1,8 +1,0 @@
-# -*- mode: snippet -*-
-# name: remove_copy
-# key: rmc
-# group: STL Algorithm Mnemonics
-# --
-std::remove_copy(std::begin(${1:container}), std::end($1),
-  std::begin($1), $2);
-$0

@@ -1,5 +1,0 @@
-# -*- mode: snippet -*-
-# name: #include <...>
-# key: inc
-# --
-#include <${1:`(yas-choose-value '("algorithm" "array" "cassert" "cstdint" "fstream" "iostream" "iterator" "list" "map" "memory" "set" "sstream" "string" "unordered_map" "unordered_set" "utility" "vector"))`}>

@@ -1,9 +1,0 @@
-# -*- mode: snippet -*-
-# name: is_sorted
-# key: iss
-# group: STL Algorithm Mnemonics
-# --
-if (std::is_sorted(std::begin(${1:container}), std::end($1))) {
-  $2
-}
-$0

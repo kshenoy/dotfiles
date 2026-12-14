@@ -11,4 +11,3 @@ export LIBGL_ALWAYS_INDIRECT=1
 export DISPLAY=$(grep nameserver /etc/resolv.conf | awk '{print $2}'):0
 
 # WSL-specific aliases
-alias emacs='setsid emacs'

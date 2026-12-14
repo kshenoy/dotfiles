@@ -1,8 +1,0 @@
-# -*- mode: snippet -*-
-# name: for: range-based
-# key: forr
-# group: Looping
-# --
-for (auto& i: ${1:v}) {
-  `yas-selected-text`$0
-}

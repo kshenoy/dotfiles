@@ -1,9 +1,0 @@
-# -*- mode: snippet -*-
-# name: #ifndef
-# key: #ifndef
-# --
-#ifdef ${1:MACRO}
-
-`yas-selected-text`$0
-
-#endif // $1

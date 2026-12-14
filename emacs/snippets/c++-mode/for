@@ -1,7 +1,0 @@
-# -*- mode: snippet -*-
-# key: for
-# group: Looping
-# --
-for (auto ${1:i} = 0; $1 < ${2:count}; $1++) {
-  $0
-}
