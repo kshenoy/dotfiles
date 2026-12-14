@@ -1,8 +1,9 @@
-# Per-host configuration, selected by hostname. Loads first so later conf.d files see what it sets (FZF_GIT_HOME,
+# Per-host configuration, selected by short hostname (`hostname -s`: macOS appends a network-dependent domain, e.g.
+# ".localdomain", to the full name). Loads first so later conf.d files see what it sets (FZF_GIT_HOME,
 # Homebrew's PATH entries). Each host owns its own FZF_GIT_HOME; 60-fzf.fish only consumes it. To add a machine, add a
 # `case <hostname>` below.
-switch (hostname)
-    case MacBookPro.localdomain
+switch (hostname -s)
+    case MacBookPro
         eval (/opt/homebrew/bin/brew shellenv)
 
         set -gx FZF_GIT_HOME /opt/fzf-git.sh
