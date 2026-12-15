@@ -1,4 +1,7 @@
 {
+    "breadcrumbs.filePath": "off",
+    "chat.titleBar.signIn.enabled": false,
+    "claudeCode.newLook": true,
     "diffEditor.ignoreTrimWhitespace": false,
     "editor.bracketPairColorization.independentColorPoolPerBracketType": true,
     "editor.fontFamily": "'IosevkaTerm Nerd Font Mono', monospace",
@@ -13,7 +16,9 @@
     "editor.scrollbar.vertical": "hidden",
     "editor.scrollBeyondLastLine": false,
     "editor.tabSize": 2,
+    "editor.wordWrap": "bounded",
     "editor.wordWrapColumn": 120,
+    "editor.wordWrapIndicator": true,
     "editor.wrapOnEscapedLineFeeds": true,
     "extensions.experimental.affinity": {
         "vscodevim.vim": 1
@@ -21,6 +26,7 @@
     "files.trimTrailingWhitespace": true,
     "telemetry.telemetryLevel": "off",
     "vim.hlsearch": true,
+    "vim.leader": "<space>",
     "vim.normalModeKeyBindingsNonRecursive": [
         {
             "after": [
@@ -29,17 +35,257 @@
             "before": [
                 "U"
             ]
+        },
+        {
+            "after": [
+                "g",
+                "j"
+            ],
+            "before": [
+                "j"
+            ]
+        },
+        {
+            "after": [
+                "g",
+                "k"
+            ],
+            "before": [
+                "k"
+            ]
+        },
+        {
+            "after": [
+                "j"
+            ],
+            "before": [
+                "g",
+                "j"
+            ]
+        },
+        {
+            "after": [
+                "k"
+            ],
+            "before": [
+                "g",
+                "k"
+            ]
+        },
+        {
+            "before": [
+                "<leader>"
+            ],
+            "commands": [
+                "whichkey.show"
+            ]
         }
     ],
+    "vim.visualModeKeyBindingsNonRecursive": [
+        {
+            "after": [
+                "g",
+                "j"
+            ],
+            "before": [
+                "j"
+            ]
+        },
+        {
+            "after": [
+                "g",
+                "k"
+            ],
+            "before": [
+                "k"
+            ]
+        },
+        {
+            "after": [
+                "j"
+            ],
+            "before": [
+                "g",
+                "j"
+            ]
+        },
+        {
+            "after": [
+                "k"
+            ],
+            "before": [
+                "g",
+                "k"
+            ]
+        }
+    ],
+    "whichkey.bindings": [
+        {
+            "command": "workbench.action.quickOpen",
+            "key": " ",
+            "name": "Quick open",
+            "type": "command"
+        },
+        {
+            "command": "workbench.action.showCommands",
+            "key": ";",
+            "name": "Command palette",
+            "type": "command"
+        },
+        {
+            "command": "workbench.action.findInFiles",
+            "key": "/",
+            "name": "Grep",
+            "type": "command"
+        },
+        {
+            "bindings": [
+                {
+                    "command": "workbench.action.showEditorsInActiveGroup",
+                    "key": "b",
+                    "name": "Editors in group",
+                    "type": "command"
+                },
+                {
+                    "command": "workbench.action.showAllEditors",
+                    "key": "B",
+                    "name": "All editors",
+                    "type": "command"
+                },
+                {
+                    "command": "workbench.action.closeActiveEditor",
+                    "key": "d",
+                    "name": "Close editor",
+                    "type": "command"
+                },
+                {
+                    "command": "workbench.action.files.revert",
+                    "key": "r",
+                    "name": "Revert file",
+                    "type": "command"
+                }
+            ],
+            "key": "b",
+            "name": "Buffer",
+            "type": "bindings"
+        },
+        {
+            "bindings": [
+                {
+                    "command": "workbench.action.quickOpen",
+                    "key": "f",
+                    "name": "Find file",
+                    "type": "command"
+                },
+                {
+                    "command": "copyFilePath",
+                    "key": "y",
+                    "name": "Copy file path",
+                    "type": "command"
+                },
+                {
+                    "command": "workbench.action.openRecent",
+                    "key": "p",
+                    "name": "Projects (Folders/Workspaces)",
+                    "type": "command"
+                }
+            ],
+            "key": "f",
+            "name": "File",
+            "type": "bindings"
+        },
+        {
+            "bindings": [
+                {
+                    "command": "timeline.focus",
+                    "key": "h",
+                    "name": "File history",
+                    "type": "command"
+                },
+                {
+                    "command": "git.blame.toggleEditorDecoration",
+                    "key": "b",
+                    "name": "Blame line",
+                    "type": "command"
+                },
+                {
+                    "command": "git.openChange",
+                    "key": "d",
+                    "name": "Diff against index",
+                    "type": "command"
+                }
+            ],
+            "key": "g",
+            "name": "Git",
+            "type": "bindings"
+        },
+        {
+            "bindings": [
+                {
+                    "command": "workbench.action.gotoSymbol",
+                    "key": "s",
+                    "name": "Symbols in file",
+                    "type": "command"
+                },
+                {
+                    "command": "workbench.action.showAllSymbols",
+                    "key": "S",
+                    "name": "Symbols in workspace",
+                    "type": "command"
+                },
+                {
+                    "command": "workbench.action.findInFiles",
+                    "key": "g",
+                    "name": "Grep",
+                    "type": "command"
+                }
+            ],
+            "key": "s",
+            "name": "Search",
+            "type": "bindings"
+        },
+        {
+            "bindings": [
+                {
+                    "command": "workbench.action.toggleZenMode",
+                    "key": "z",
+                    "name": "Zen mode",
+                    "type": "command"
+                },
+                {
+                    "command": "workbench.action.toggleSidebarVisibility",
+                    "key": "b",
+                    "name": "Primary side bar",
+                    "type": "command"
+                },
+                {
+                    "command": "workbench.action.toggleAuxiliaryBar",
+                    "key": "B",
+                    "name": "Secondary side bar",
+                    "type": "command"
+                },
+                {
+                    "command": "workbench.action.togglePanel",
+                    "key": "p",
+                    "name": "Panel",
+                    "type": "command"
+                }
+            ],
+            "key": "u",
+            "name": "UI toggles",
+            "type": "bindings"
+        }
+    ],
+    "whichkey.delay": 250,
     "window.customMenuBarAltFocus": false,
     "window.enableMenuBarMnemonics": false,
     "window.menuBarVisibility": "compact",
     "workbench.activityBar.compact": true,
     "workbench.activityBar.location": "top",
     "workbench.colorTheme": "Catppuccin Frappé",
-    "workbench.editor.showTabs": "none",
-    "workbench.iconTheme": "vscode-icons",
-    "workbench.startupEditor": "none",
-    "editor.wordWrap": "bounded",
-    "editor.wordWrapIndicator": true
+    "workbench.editor.showTabs": "single",
+    "workbench.iconTheme": "catppuccin-frappe",
+    "workbench.preferredDarkColorTheme": "Catppuccin Mocha",
+    "workbench.preferredLightColorTheme": "Catppuccin Latte",
+    "workbench.startupEditor": "none"
 }

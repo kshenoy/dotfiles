@@ -1,3 +1,4 @@
+catppuccin.catppuccin-vsc-icons@1.26.0
 catppuccin.catppuccin-vsc@3.19.0
-vscode-icons-team.vscode-icons@13.0.0
 vscodevim.vim@1.33.1
+vspacecode.whichkey@0.11.4
