@@ -24,6 +24,7 @@
         "vscodevim.vim": 1
     },
     "files.trimTrailingWhitespace": true,
+    "git.confirmSync": false,
     "telemetry.telemetryLevel": "off",
     "vim.hlsearch": true,
     "vim.leader": "<space>",
