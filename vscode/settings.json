@@ -1,7 +1,6 @@
 {
     "breadcrumbs.filePath": "off",
     "chat.titleBar.signIn.enabled": false,
-    "claudeCode.newLook": true,
     "diffEditor.ignoreTrimWhitespace": false,
     "editor.bracketPairColorization.independentColorPoolPerBracketType": true,
     "editor.fontFamily": "'IosevkaTerm Nerd Font Mono', monospace",
