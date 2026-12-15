@@ -278,6 +278,7 @@
     ],
     "whichkey.delay": 250,
     "window.customMenuBarAltFocus": false,
+    "window.density.layout": "compact",
     "window.enableMenuBarMnemonics": false,
     "window.menuBarVisibility": "compact",
     "workbench.activityBar.compact": true,
