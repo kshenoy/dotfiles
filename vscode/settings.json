@@ -1,10 +1,45 @@
 {
+    "diffEditor.ignoreTrimWhitespace": false,
+    "editor.bracketPairColorization.independentColorPoolPerBracketType": true,
+    "editor.fontFamily": "'IosevkaTerm Nerd Font Mono', monospace",
+    "editor.fontLigatures": true,
+    "editor.formatOnPaste": true,
+    "editor.formatOnSave": true,
+    "editor.guides.bracketPairs": "active",
+    "editor.lineNumbers": "relative",
+    "editor.minimap.enabled": false,
+    "editor.mouseWheelZoom": true,
+    "editor.scrollbar.horizontal": "hidden",
+    "editor.scrollbar.vertical": "hidden",
+    "editor.scrollBeyondLastLine": false,
+    "editor.tabSize": 2,
+    "editor.wordWrapColumn": 120,
+    "editor.wrapOnEscapedLineFeeds": true,
     "extensions.experimental.affinity": {
         "vscodevim.vim": 1
     },
+    "files.trimTrailingWhitespace": true,
     "telemetry.telemetryLevel": "off",
     "vim.hlsearch": true,
     "vim.normalModeKeyBindingsNonRecursive": [
-        { "before": ["U"], "after": ["<C-r>"] }
-    ]
+        {
+            "after": [
+                "<C-r>"
+            ],
+            "before": [
+                "U"
+            ]
+        }
+    ],
+    "window.customMenuBarAltFocus": false,
+    "window.enableMenuBarMnemonics": false,
+    "window.menuBarVisibility": "compact",
+    "workbench.activityBar.compact": true,
+    "workbench.activityBar.location": "top",
+    "workbench.colorTheme": "Catppuccin Frappé",
+    "workbench.editor.showTabs": "none",
+    "workbench.iconTheme": "vscode-icons",
+    "workbench.startupEditor": "none",
+    "editor.wordWrap": "bounded",
+    "editor.wordWrapIndicator": true
 }
