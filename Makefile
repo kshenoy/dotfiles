@@ -58,34 +58,17 @@ ${XDG_CONFIG_HOME}/tmux:
 
 
 #== vim ================================================================================================================
-vim: ${HOME}/.vim ${HOME}/.local/bin/vile ${HOME}/.local/bin/vim_merge vim/pack/rc_local
+vim: ${HOME}/.vim
 ${HOME}/.vim:
 	@${MKLINK} ${CWD}/vim $@
-${HOME}/.local/bin/vile:
-	@${MKLINK} ${CWD}/scripts/vile $@
-${HOME}/.local/bin/vim_merge:
-	@${MKLINK} ${CWD}/scripts/vim_merge $@
-vim/pack/rc_local:
-	@${MKLINK} ${XDG_CONFIG_HOME}/dotfiles-priv/$@ $@
 
 
 #== links ===============================================================================================================
-links: ${XDG_CONFIG_HOME}/bat ${HOME}/.ssh/config ${HOME}/.Xresources ${HOME}/.ctags ${HOME}/.local/bin/rgf ${HOME}/.unison ${HOME}/pipe
+links: ${XDG_CONFIG_HOME}/bat ${HOME}/.Xresources
 ${XDG_CONFIG_HOME}/bat:
 	@${MKLINK} ${CWD}/bat $@
-${HOME}/.ssh/config:
-	@mkdir -p $(dir $@)
-	@${MKLINK} ${XDG_CONFIG_HOME}/dotfiles-priv/ssh/config $@
 ${HOME}/.Xresources:
 	@${MKLINK} ${CWD}/Xresources $@
-${HOME}/.ctags:
-	@${MKLINK} ${CWD}/ctags/config.ctags $@
-${HOME}/.local/bin/rgf:
-	@${MKLINK} ${CWD}/scripts/rgf $@
-${HOME}/.unison:
-	@${MKLINK} ${CWD}/unison $@
-${HOME}/pipe:
-	if [ ! -p $@ ]; then mkfifo $@; fi
 
 
 #=======================================================================================================================
