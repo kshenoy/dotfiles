@@ -24,6 +24,7 @@
     },
     "files.trimTrailingWhitespace": true,
     "git.confirmSync": false,
+    "security.workspace.trust.untrustedFiles": "open",
     "telemetry.telemetryLevel": "off",
     "vim.hlsearch": true,
     "vim.leader": "<space>",
