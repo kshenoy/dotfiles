@@ -5,7 +5,7 @@ Personal dotfiles — public half of a two-repo split:
 | Repo | Contents |
 |------|----------|
 | `dotfiles/` (this repo) | bash, fish, tmux, herdr, vim, fzf, starship, bat, alacritty, ghostty, git, vscode |
-| `dotfiles-priv/` | Work-specific overrides, AMD/TI scripts, SSH config |
+| `dotfiles-priv/` | Per-host Claude config, Emacs config, archived TI scripts, services host tmux overrides |
 
 ## Structure
 
@@ -46,7 +46,7 @@ The main entry point is `bash/bashrc`, which sources modular files in order:
 
 ```
 bashrc
-├── bashrc_init         (dotfiles-priv: work env, module loads, FZF_HOME/FZF_GIT_HOME)
+├── ~/.bashrc_local_init      (this machine only: work env, module loads, FZF_HOME/FZF_GIT_HOME)
 ├── aliases.sh
 ├── completions.sh
 ├── key-bindings.sh
@@ -55,7 +55,7 @@ bashrc
 ├── utils/navigation.sh
 ├── utils/path.sh
 ├── fzf/fzf.bash        (sources fzf_functions.bash, key-bindings.bash)
-└── bashrc_override     (dotfiles-priv: work-specific overrides, sources priv aliases)
+└── ~/.bashrc_local_override  (this machine only: work-specific overrides)
 ```
 
 ## Fish
