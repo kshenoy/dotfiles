@@ -2,11 +2,21 @@
 # gnu make functions: https://www.gnu.org/software/make/manual/html_node/Functions.html
 XDG_CONFIG_HOME ?= ${HOME}/.config
 XDG_DATA_HOME ?= ${HOME}/.local/share
+LOCAL_BIN := ${HOME}/.local/bin
 MKLINK := ln -svTf
 CWD := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 
+# Create the directory that will hold a file and link that one file into it. A directory is never linked, because
+# tools write their own state next to their config (fish_variables, sockets, logs, plugins) and that must stay out of
+# this repository.
+link = @mkdir -p $(dir $@) && ${MKLINK} $(1) $@
 
-all: dotfiles-priv bash fish git herdr nvim tmux vim links
+# Plain `make` only prints the settings; name the machine: `make home` or `make work`
+.DEFAULT_GOAL := info
+
+
+home: dotfiles-priv fish git herdr nvim links
+work:               bash git herdr nvim links
 
 
 #== dotfiles-priv ======================================================================================================
@@ -18,57 +28,54 @@ ${XDG_CONFIG_HOME}/dotfiles-priv:
 #== bash ===============================================================================================================
 bash: ${HOME}/.bashrc ${XDG_DATA_HOME}/bash_history
 ${HOME}/.bashrc:
-	@${MKLINK} ${CWD}/bash/bashrc $@
+	$(call link,${CWD}/bash/bashrc)
 ${XDG_DATA_HOME}/bash_history:
 	@mkdir -p $@
 
 
 #== fish ===============================================================================================================
-# Link only what is tracked: fish keeps fish_variables, themes/ and Fisher's installed plugins in the same directory
-fish: $(addprefix ${XDG_CONFIG_HOME}/fish/,config.fish conf.d functions)
-${XDG_CONFIG_HOME}/fish/%:
-	@mkdir -p $(dir $@)
-	@${MKLINK} ${CWD}/fish/$* $@
+FISH_FILES := config.fish $(patsubst ${CWD}/fish/%,%,$(wildcard ${CWD}/fish/conf.d/* ${CWD}/fish/functions/*))
+fish: $(addprefix ${XDG_CONFIG_HOME}/fish/,${FISH_FILES})
+$(addprefix ${XDG_CONFIG_HOME}/fish/,${FISH_FILES}): ${XDG_CONFIG_HOME}/fish/%:
+	$(call link,${CWD}/fish/$*)
 
 
 #== git ================================================================================================================
-git: ${XDG_CONFIG_HOME}/git
-${XDG_CONFIG_HOME}/git:
-	@${MKLINK} ${CWD}/git $@
+# At home, config is the one in this repository. At work, config is the work config, which is not managed here and
+# includes this one as config.personal.
+git: ${XDG_CONFIG_HOME}/git/ignore
+${XDG_CONFIG_HOME}/git/ignore:
+	$(call link,${CWD}/git/ignore)
+home: ${XDG_CONFIG_HOME}/git/config
+${XDG_CONFIG_HOME}/git/config:
+	$(call link,${CWD}/git/config)
+work: ${XDG_CONFIG_HOME}/git/config.personal
+${XDG_CONFIG_HOME}/git/config.personal:
+	$(call link,${CWD}/git/config)
 
 
 #== herdr ==============================================================================================================
-# Link only the config file: herdr keeps its sockets, logs and session state in the same directory
 herdr: ${XDG_CONFIG_HOME}/herdr/config.toml
 ${XDG_CONFIG_HOME}/herdr/config.toml:
-	@mkdir -p $(dir $@)
-	@${MKLINK} ${CWD}/herdr/config.toml $@
+	$(call link,${CWD}/herdr/config.toml)
 
 
-#== nvim =================================================================================================================
+#== nvim ===============================================================================================================
+# The nvim config is its own repository
 nvim: ${XDG_CONFIG_HOME}/nvim
 ${XDG_CONFIG_HOME}/nvim:
-	@${MKLINK} ${CWD}/nvim $@
+	if [ ! -d $@ ]; then git clone git@github.com:kshenoy/LazyVim $@; fi
 
 
-#== tmux ===============================================================================================================
-tmux: ${XDG_CONFIG_HOME}/tmux
-${XDG_CONFIG_HOME}/tmux:
-	@${MKLINK} ${CWD}/tmux $@
-
-
-#== vim ================================================================================================================
-vim: ${HOME}/.vim
-${HOME}/.vim:
-	@${MKLINK} ${CWD}/vim $@
-
-
-#== links ===============================================================================================================
-links: ${XDG_CONFIG_HOME}/bat ${HOME}/.Xresources
-${XDG_CONFIG_HOME}/bat:
-	@${MKLINK} ${CWD}/bat $@
+#== links ==============================================================================================================
+SCRIPTS := calc clod herdr-menu spin
+links: ${XDG_CONFIG_HOME}/bat/config ${HOME}/.Xresources $(addprefix ${LOCAL_BIN}/,${SCRIPTS})
+${XDG_CONFIG_HOME}/bat/config:
+	$(call link,${CWD}/bat/config)
 ${HOME}/.Xresources:
-	@${MKLINK} ${CWD}/Xresources $@
+	$(call link,${CWD}/Xresources)
+$(addprefix ${LOCAL_BIN}/,${SCRIPTS}): ${LOCAL_BIN}/%:
+	$(call link,${CWD}/scripts/$*)
 
 
 #=======================================================================================================================
