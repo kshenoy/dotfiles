@@ -4,7 +4,7 @@ Personal dotfiles — public half of a two-repo split:
 
 | Repo | Contents |
 |------|----------|
-| `dotfiles/` (this repo) | bash, fish, tmux, herdr, fzf, starship, bat, alacritty, ghostty, git, vscode |
+| `dotfiles/` (this repo) | bash, fish, tmux, herdr, fzf, starship, bat, alacritty, ghostty, git, vscode, windows-terminal |
 | `dotfiles-priv/` | Per-host config overrides |
 
 ## Installing
