@@ -1,9 +1,9 @@
 # Settings
 
 `~/.claude/settings.json` is generated — never edit it directly. Edit the global
-`~/.config/dotfiles/claude/settings.json` or the machine's local settings.json (typically located in
-`~/.config/dotfiles-priv/claude/hosts/<HOSTNAME>/settings.json`), then rerun
-`~/.config/dotfiles/claude/settings-sync`.
+`~/.config/dotfiles/claude/settings.json` or the machine's local settings.json ( typically
+`~/.config/dotfiles-priv/claude/hosts/<HOSTNAME>/settings.json`, whose path is passed to the script), then rerun
+`~/.config/dotfiles/claude/settings-sync [local-settings-file]`.
 
 ---
 
