@@ -15,8 +15,8 @@ link = @mkdir -p $(dir $@) && ${MKLINK} $(1) $@
 .DEFAULT_GOAL := info
 
 
-home: dotfiles-priv fish git herdr nvim links
-work:               bash git herdr kitty nvim links
+home: dotfiles-priv fish git herdr nvim tmux links
+work:               bash git herdr kitty nvim tmux links
 
 
 #== dotfiles-priv ======================================================================================================
@@ -78,6 +78,15 @@ ${KITTY_THEME_FILES}: ${XDG_CONFIG_HOME}/kitty/themes/%.conf:
 nvim: ${XDG_CONFIG_HOME}/nvim
 ${XDG_CONFIG_HOME}/nvim:
 	if [ ! -d $@ ]; then git clone git@github.com:kshenoy/LazyVim $@; fi
+
+
+#== tmux ===============================================================================================================
+TMUX_FILES := tmux.conf tmux_completion.bash
+tmux: $(addprefix ${XDG_CONFIG_HOME}/tmux/,${TMUX_FILES}) ${LOCAL_BIN}/tmuxw
+$(addprefix ${XDG_CONFIG_HOME}/tmux/,${TMUX_FILES}): ${XDG_CONFIG_HOME}/tmux/%:
+	$(call link,${CWD}/tmux/$*)
+${LOCAL_BIN}/tmuxw:
+	$(call link,${CWD}/tmux/tmuxw)
 
 
 #== links ==============================================================================================================
