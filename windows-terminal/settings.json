@@ -3,13 +3,13 @@
     "$schema": "https://aka.ms/terminal-profiles-schema",
     "actions": [],
     "copyFormatting": "none",
-    "copyOnSelect": false,
-    "defaultProfile": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
+    "copyOnSelect": true,
+    "defaultProfile": "{20ea33c1-6373-5362-bd9a-f6d5f355946b}",
     "keybindings":
     [
         {
             "id": null,
-            "keys": "ctrl+shift+tab"
+            "keys": "ctrl+shift+k"
         },
         {
             "id": null,
@@ -17,15 +17,11 @@
         },
         {
             "id": null,
-            "keys": "ctrl+shift+k"
+            "keys": "ctrl+shift+tab"
         },
         {
             "id": null,
-            "keys": "ctrl+comma"
-        },
-        {
-            "id": null,
-            "keys": "ctrl+shift+f"
+            "keys": "enter"
         },
         {
             "id": null,
@@ -33,7 +29,11 @@
         },
         {
             "id": null,
-            "keys": "enter"
+            "keys": "ctrl+shift+f"
+        },
+        {
+            "id": null,
+            "keys": "ctrl+comma"
         },
         {
             "id": null,
@@ -272,6 +272,9 @@
             "yellow": "#E5C890"
         }
     ],
+    "showTerminalTitleInTitlebar": false,
+    "tabSwitcherMode": "inOrder",
+    "tabWidthMode": "equal",
     "themes":
     [
         {
@@ -297,5 +300,6 @@
                 "useMica": false
             }
         }
-    ]
+    ],
+    "useAcrylicInTabRow": false
 }
