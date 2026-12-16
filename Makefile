@@ -16,7 +16,7 @@ link = @mkdir -p $(dir $@) && ${MKLINK} $(1) $@
 
 
 home: dotfiles-priv fish git herdr nvim links
-work:               bash git herdr nvim links
+work:               bash git herdr kitty nvim links
 
 
 #== dotfiles-priv ======================================================================================================
@@ -58,6 +58,19 @@ ${XDG_CONFIG_HOME}/git/config.personal:
 herdr: ${XDG_CONFIG_HOME}/herdr/config.toml
 ${XDG_CONFIG_HOME}/herdr/config.toml:
 	$(call link,${CWD}/herdr/config.toml)
+
+
+#== kitty ==============================================================================================================
+# The themes are not kept here; they are downloaded from the official collection
+KITTY_THEMES := Catppuccin-Frappe Nord
+KITTY_THEMES_URL := https://raw.githubusercontent.com/kovidgoyal/kitty-themes/master/themes
+KITTY_THEME_FILES := $(addsuffix .conf,$(addprefix ${XDG_CONFIG_HOME}/kitty/themes/,${KITTY_THEMES}))
+kitty: ${XDG_CONFIG_HOME}/kitty/kitty.conf ${KITTY_THEME_FILES}
+${XDG_CONFIG_HOME}/kitty/kitty.conf:
+	$(call link,${CWD}/kitty/kitty.conf)
+${KITTY_THEME_FILES}: ${XDG_CONFIG_HOME}/kitty/themes/%.conf:
+	@mkdir -p $(dir $@)
+	curl -fsSL -o $@.tmp ${KITTY_THEMES_URL}/$*.conf && mv $@.tmp $@
 
 
 #== nvim ===============================================================================================================
