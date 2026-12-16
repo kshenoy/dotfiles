@@ -3,14 +3,14 @@
 #=======================================================================================================================
 # NOTE: exporting a variable makes it available for child processes via the environment
 
-# Proceed only if its an interactive shell
-[[ $- == *i* ]] || return
-
 #=======================================================================================================================
 # LOCAL INITIALIZATION
 #=======================================================================================================================
-# Any local settings that need to be set initially go here
+# Any local settings or non-interactive shell settings that need to be set initially go here
 [[ -f ~/.bashrc_local_init ]] && . ~/.bashrc_local_init
+
+# Proceed only if its an interactive shell
+[[ $- == *i* ]] || return
 
 #=======================================================================================================================
 # SHELL OPTIONS & TTY SETTINGS
