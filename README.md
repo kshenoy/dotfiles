@@ -4,30 +4,8 @@ Personal dotfiles — public half of a two-repo split:
 
 | Repo | Contents |
 |------|----------|
-| `dotfiles/` (this repo) | bash, fish, tmux, herdr, vim, fzf, starship, bat, alacritty, ghostty, git, vscode |
-| `dotfiles-priv/` | Per-host Claude config, Emacs config, archived TI scripts, services host tmux overrides |
-
-## Structure
-
-```
-bash/         bashrc, aliases, completions, readline (inputrc), key-bindings
-fish/         config.fish (comment only), conf.d/ (numbered, one file per topic), functions/
-fzf/          fzf.bash (setup), fzf_functions.bash, key-bindings.bash, themes/
-git/          config, ignore
-tmux/         tmux.conf, tmuxw.bash (wrapper), tmux_completion.bash
-herdr/        config.toml (terminal workspace manager; replacing tmux)
-vim/          vimrc, gvimrc, plugin packs
-alacritty/    Terminal config
-ghostty/      Terminal config
-starship/     Prompt config
-bat/          Syntax highlighting config
-vscode/       settings.json, keybindings.json, extensions.txt (lean VSCodeVim setup)
-claude/       Claude Code instructions and settings (settings.json is generated; see claude/CLAUDE.md)
-scripts/      standalone helper scripts, some linked into ~/.local/bin
-```
-
-Other directories (`ctags/`, `ripgrep/`, `unison/`, `vnc/`, `xfce4/`, `Xresources`, `xinitrc`,
-`Brewfile`) hold the matching tool's config.
+| `dotfiles/` (this repo) | bash, fish, tmux, herdr, fzf, starship, bat, alacritty, ghostty, git, vscode |
+| `dotfiles-priv/` | Per-host config overrides |
 
 ## Installing
 
