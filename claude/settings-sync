@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Combine the global claude settings.json with a machine-specific one, writing the result to ~/.claude/settings.json.
 # The machine-specific file is given as a path; it defaults to hosts/<hostname>/settings.json.
-# permissions.allow is concatenated and deduped rather than overwritten, since jq's object merge (*) replaces
-# arrays instead of joining them.
+# The permissions lists and each hook event's list are concatenated and deduped rather than overwritten, since jq's
+# object merge (*) replaces arrays instead of joining them.
 set -euo pipefail
 
 if [ $# -gt 1 ]; then
@@ -35,6 +35,8 @@ jq -s --arg comment "$comment" '
   .permissions.allow = ((($c.permissions.allow // []) + ($m.permissions.allow // [])) | dedupe) |
   .permissions.deny = ((($c.permissions.deny // []) + ($m.permissions.deny // [])) | dedupe) |
   .permissions.ask = ((($c.permissions.ask // []) + ($m.permissions.ask // [])) | dedupe) |
+  reduce ((($c.hooks // {}) + ($m.hooks // {})) | keys[]) as $e (.;
+    .hooks[$e] = ((($c.hooks[$e] // []) + ($m.hooks[$e] // [])) | dedupe)) |
   if (.permissions.ask | length) == 0 then .permissions |= del(.ask) else . end |
   if (.permissions.deny | length) == 0 then .permissions |= del(.deny) else . end |
   {"//": $comment} + .

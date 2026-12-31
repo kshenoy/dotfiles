@@ -23,8 +23,9 @@ Scope — where and to whom it applies — decides the location, not topic.
 
 # Git Workflow
 
-Ask before running `git add/commit/push`, or anything else that modifies history — an instruction to edit files is not
-an instruction to commit or push them. The exception is when I explicitly ask you to operate in Unattended mode.
+Commit whenever you want, without asking. Don't push until I tell you to, and don't ask whether to push — I decide
+when. When I ask what's pending, do mention unpushed commits. Ask before anything that rewrites or discards history,
+other than rebasing unpushed commits. In Unattended mode, which I ask for explicitly, none of this needs asking.
 
 Prefer rebasing unpushed commits instead of merging them BUT ONLY WHEN it's safe to do so.
 
