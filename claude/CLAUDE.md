@@ -23,11 +23,10 @@ Scope — where and to whom it applies — decides the location, not topic.
 
 # Git Workflow
 
-Commit whenever you want, without asking. Don't push until I tell you to, and don't ask whether to push — I decide
-when. When I ask what's pending, do mention unpushed commits. Ask before anything that rewrites or discards history,
-other than rebasing unpushed commits. In Unattended mode, which I ask for explicitly, none of this needs asking.
-
-Prefer rebasing unpushed commits instead of merging them BUT ONLY WHEN it's safe to do so.
+Keep history linear, with each commit one logical chunk of work, so it reads by topic rather than by the order the work
+happened. Before pushing, rebase unpushed commits to group or split them that way, but only when it's safe: never
+rewrite commits that are already on a remote branch, because rewriting changes their hashes and that branch then
+diverges from ours.
 
 ---
 
