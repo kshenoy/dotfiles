@@ -8,14 +8,6 @@ switch (hostname -s)
 
         set -gx FZF_GIT_HOME /opt/fzf-git.sh
 
-        function gitn --wraps git --description 'git for the Coppermind notes repo'
-            git -C ~/Documents/Notes/Coppermind $argv
-        end
-
     case services
         set -gx FZF_GIT_HOME ~/.local/share/fzf-git.sh
-
-        function gitn --wraps git --description 'git for the Coppermind notes repo'
-            git -C ~/Coppermind $argv
-        end
 end
