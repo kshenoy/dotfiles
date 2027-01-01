@@ -11,6 +11,11 @@ For any doc I ask you to write or edit — notes, READMEs, CLAUDE.md files, skil
   call (Obsidian vaults: the daily note).
 - **One home per fact.** State a fact once, on the page it belongs to; everywhere else, link to it. A shorter
   restatement is still a duplicate, and duplicates drift apart.
+- **Say why.** Give the reason with every decision, rule, warning or change, wherever you record it: a note, an
+  instruction file, a commit message, a code comment. What changed can usually be seen; the reason can't, and without it
+  nobody can tell when a rule applies, whether it still holds, or what to do in a case it doesn't cover. One clause is
+  usually enough, and none is needed when the reason is plain from the text or on a linked page. If you don't know the
+  reason, ask: an invented one is worse than none, because it gets trusted.
 - **Keep only what's expensive to rediscover.** Skip generic third-party documentation, values tracked live elsewhere
   (a system's own UI, a config file's inline comment), and probes that take a couple of tool calls to redo. Context
   that isn't available anywhere else earns the space; a reference manual doesn't.
