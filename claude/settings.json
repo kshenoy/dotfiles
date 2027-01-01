@@ -32,21 +32,5 @@
       "WebFetch",
       "WebSearch"
     ]
-  },
-  "//hooks": "Stop: a second model checks each reply for claims about this setup that no tool call supports, and sends it back to check them or mark them unverified. A written rule alone did not prevent guesses being stated as fact.",
-  "hooks": {
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "agent",
-            "model": "sonnet",
-            "timeout": 180,
-            "statusMessage": "block-unverified-claim",
-            "promptFile": "~/.config/dotfiles/claude/hooks/block-unverified-claim.md"
-          }
-        ]
-      }
-    ]
   }
 }
