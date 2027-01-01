@@ -5,8 +5,9 @@
 `~/.config/dotfiles-priv/claude/hosts/<HOSTNAME>/settings.json`, whose path is passed to the script), then rerun
 `~/.config/dotfiles/claude/settings-sync [local-settings-file]`.
 
-Write an agent or prompt hook's prompt in its own file under a `claude/hooks/` folder, named after the hook, and point to
-it with `"promptFile"` instead of `"prompt"`, so that machines can share it. Rerun `settings-sync` after editing one.
+Keep every hook, script or prompt, in a folder named `hooks`, so that they're all found the same way. Write an agent or
+prompt hook's prompt in its own file there, named after the hook, and point to it with `"promptFile"` instead of
+`"prompt"`, so that machines can share it. Rerun `settings-sync` after editing one.
 
 ---
 
