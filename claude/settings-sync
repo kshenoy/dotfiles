@@ -24,11 +24,23 @@ done
 
 comment="AUTO-GENERATED — do not edit directly. Generated from: ${global}, ${local}"
 
+# A hook's "promptFile" names a file holding its prompt, so a long prompt is edited as text and shared between
+# machines. It is read here and replaced by the "prompt" field, which is what Claude Code understands.
+prompts='{}'
+while IFS= read -r ref; do
+  path="${ref/#\~/$HOME}"
+  if [ ! -f "$path" ]; then
+    echo "error: prompt file $ref not found" >&2
+    exit 1
+  fi
+  prompts=$(jq --arg ref "$ref" --rawfile text "$path" '.[$ref] = ($text | rtrimstr("\n"))' <<<"$prompts")
+done < <(jq -r '.. | objects | .promptFile? // empty' "$global" "$local" | sort -u)
+
 # Drop the read-only bit from a previous run so this write can land, then reapply it after —
 # makes accidental hand-edits fail loudly instead of silently drifting from the versioned sources.
 [ -f "$out" ] && chmod u+w "$out"
 
-jq -s --arg comment "$comment" '
+jq -s --arg comment "$comment" --argjson prompts "$prompts" '
   def dedupe: reduce .[] as $x ([]; if any(.[]; . == $x) then . else . + [$x] end);
   .[0] as $c | .[1] as $m |
   ($c * $m) |
@@ -39,6 +51,7 @@ jq -s --arg comment "$comment" '
     .hooks[$e] = ((($c.hooks[$e] // []) + ($m.hooks[$e] // [])) | dedupe)) |
   if (.permissions.ask | length) == 0 then .permissions |= del(.ask) else . end |
   if (.permissions.deny | length) == 0 then .permissions |= del(.deny) else . end |
+  walk(if type == "object" and has("promptFile") then .prompt = $prompts[.promptFile] | del(.promptFile) else . end) |
   {"//": $comment} + .
 ' "$global" "$local" > "$out"
 
