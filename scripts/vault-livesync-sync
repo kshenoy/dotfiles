@@ -10,7 +10,7 @@
 # never commit a conflicted / marker-containing tree. Every outcome is a clean
 # fast-forward or a clean stop (non-zero exit + a log line). All real integration
 # of device edits with Claude-authored `main` edits happens in the Claude clones —
-# see ~/.claude/CLAUDE.md "Vault sync".
+# see [[Notes#Architecture]] in the HomeLab vault.
 #
 # On a "diverged" stop, the commit is real but stuck ONLY in this clone — it never
 # reached origin/livesync, so no Claude session's own merge will ever see it on its
