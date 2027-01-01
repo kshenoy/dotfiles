@@ -13,7 +13,7 @@
 # see [[Notes#Architecture]] in the HomeLab vault.
 #
 # On a "diverged" stop, the commit is real but stuck ONLY in this clone — it never
-# reached origin/livesync, so no Claude session's own merge will ever see it on its
+# reached origin/livesync, so no Claude session's own rebase will ever see it on its
 # own. Do NOT reset --hard first. Recovery procedure:
 # [[Notes#Recovering a stuck "diverged" stop]] in the HomeLab vault.
 
